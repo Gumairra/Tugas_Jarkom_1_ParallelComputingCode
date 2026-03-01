@@ -1,16 +1,27 @@
 # MISD: Banyak cara untuk satu data
 data = 100
 print("MISD Computation - Satu Data Banyak Cara")
-print(f"Data awal: {data} \nData akan dikali 2 dan ditambah 100")
+print(f"Data awal: {data} \nData akan diproses dengan tiga algoritma berbeda")
 
-# Perintah 1: Kali dua
-hasil_1 = data * 2
-# Perintah 2: Tambah seratus
-hasil_2 = data + 100
+def algoritma_A(x):
+    return x * 2
 
+def algoritma_B(x):
+    return x + 100
 
+def algoritma_C(x):
+    return x * 2
 
-if hasil_1 == hasil_2:
-    #hasil akhir
-    hasil_akhir = hasil_1 + hasil_2
-    print(f"\nMISD: Data Akhir {hasil_akhir}")
+hasil1 = algoritma_A(data)
+hasil2 = algoritma_B(data)
+hasil3 = algoritma_C(data)
+
+# Voting mayoritas
+if hasil1 == hasil2 or hasil1 == hasil3:
+    hasil_akhir = hasil1
+elif hasil2 == hasil3:
+    hasil_akhir = hasil2
+else:
+    hasil_akhir = "ERROR"
+
+print("Hasil akhir MISD:", hasil_akhir)
